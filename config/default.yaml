@@ -1,0 +1,52 @@
+# Default configuration for the ML Pipeline
+# Override these values for different experiments
+
+# Data processing
+data:
+  data_dir: "./data"
+  validation_split: 0.2
+  random_seed: 42
+  mnist_mean: 0.1307
+  mnist_std: 0.3081
+
+# Model architecture
+model:
+  conv1_channels: 32
+  conv2_channels: 64
+  conv3_channels: 128
+  dropout1_rate: 0.1
+  dropout2_rate: 0.2
+  hidden_size: 256
+  use_batch_norm: true
+
+# Training
+training:
+  batch_size: 64
+  learning_rate: 0.001
+  epochs: 30
+  optimizer: "adam"
+  momentum: 0.9
+  weight_decay: 0.00001
+  use_lr_scheduler: true
+  lr_step_size: 10
+  lr_gamma: 0.1
+  use_early_stopping: true
+  patience: 7
+  min_delta: 0.001
+
+# Evaluation
+evaluation:
+  batch_size: 64
+  accuracy_threshold: 0.90
+
+# Deployment
+deployment:
+  accuracy_threshold: 0.90
+  models_dir: "./models"
+  force_deploy: false
+
+# Inference
+inference:
+  batch_size: 64
+  confidence_threshold: 0.8
+  device: "auto"  # auto, cpu, or cuda
